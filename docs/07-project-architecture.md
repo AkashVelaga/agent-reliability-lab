@@ -14,7 +14,7 @@ These are learning prototypes, not an autonomous LLM agent or production service
 
 ## 2. Repository architecture
 
-\`\`\`text
+```text
 Repository
 ├── docs/
 │   ├── 01-agent-fundamentals.md
@@ -25,7 +25,7 @@ Repository
 │   └── 03-agent-evaluation/
 └── .github/workflows/
     └── tests.yml
-\`\`\`
+```
 
 Each experiment contains its implementation, tests, and a README describing its purpose and limitations.
 
@@ -33,7 +33,7 @@ Each experiment contains its implementation, tests, and a README describing its 
 
 ### Experiment 001 — Reliable Task Agent
 
-- Routes a narrow \`calculate:\` task to a calculator.
+- Routes a narrow `calculate:` task to a calculator.
 - Parses arithmetic with Python's AST.
 - Allows only an explicit set of operators.
 - Rejects unsupported expressions and division by zero.
@@ -54,7 +54,7 @@ Each experiment contains its implementation, tests, and a README describing its 
 
 ## 4. Data flow
 
-\`\`\`text
+```text
 Evaluation Scenario
        |
        v
@@ -74,7 +74,7 @@ Expected vs Actual Comparison
        |
        v
 Evaluation Metrics
-\`\`\`
+```
 
 ## 5. Continuous integration
 
