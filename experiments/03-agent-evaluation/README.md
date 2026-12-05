@@ -20,26 +20,26 @@ An expected failure can be a correct evaluation result. Therefore, evaluation pa
 
 All scenarios are validated before any tool is executed. Each scenario must be a dictionary containing:
 
-- \`name\`: non-empty string.
-- \`failures_before_success\`: non-negative integer.
-- \`max_retries\`: non-negative integer.
-- \`expected_success\`: boolean.
+- `name`: non-empty string.
+- `failures_before_success`: non-negative integer.
+- `max_retries`: non-negative integer.
+- `expected_success`: boolean.
 
-Booleans are rejected for integer fields even though Python treats \`bool\` as a subclass of \`int\`.
+Booleans are rejected for integer fields even though Python treats `bool` as a subclass of `int`.
 
 ## Run
 
 From the repository root:
 
-\`\`\`bash
+```bash
 python experiments/03-agent-evaluation/evaluation.py
-\`\`\`
+```
 
 ## Test
 
-\`\`\`bash
+```bash
 python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
-\`\`\`
+```
 
 The tests cover valid input, malformed scenarios, validation before tool execution, metric separation, and empty datasets.
 
