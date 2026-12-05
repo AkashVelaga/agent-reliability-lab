@@ -59,6 +59,12 @@ class TestFailureClassification(unittest.TestCase):
         with self.assertRaises(ValueError):
             classify_failure("  ")
 
+    def test_tool_contract_error_is_validation(self):
+        self.assertEqual(classify_failure("ToolContractError")["category"], "validation")
+
+    def test_unregistered_tool_error_is_not_found(self):
+        self.assertEqual(classify_failure("ToolNotFoundError")["category"], "not_found")
+
 
 class TestTraceValidation(unittest.TestCase):
     def test_non_list_trace_is_rejected(self):

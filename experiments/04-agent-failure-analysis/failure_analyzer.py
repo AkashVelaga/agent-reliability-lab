@@ -118,6 +118,7 @@ ERROR_TYPE_CATEGORIES = {
     "http429": "rate_limit",
     # Client/input problems
     "validationerror": "validation",
+    "toolcontracterror": "validation",
     "valueerror": "validation",
     "invalidargument": "validation",
     "badrequest": "validation",
@@ -135,6 +136,7 @@ ERROR_TYPE_CATEGORIES = {
     # Resource/state problems
     "notfound": "not_found",
     "notfounderror": "not_found",
+    "toolnotfounderror": "not_found",
     "404": "not_found",
     "http404": "not_found",
     "conflict": "conflict",

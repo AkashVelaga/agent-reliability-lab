@@ -4,7 +4,7 @@
 
 Agent Reliability Lab is an educational project exploring reliability engineering concepts through deterministic Python simulations and analysis of structured trace data.
 
-The repository currently contains six experiments:
+The repository currently contains seven experiments:
 
 1. A constrained task router and arithmetic tool.
 2. A simulated unreliable tool with a bounded retry controller.
@@ -12,6 +12,7 @@ The repository currently contains six experiments:
 4. A structured trace analyzer that classifies failures and summarizes recovery outcomes.
 5. A safe retry policy that combines failure classification, attempt limits, backoff, jitter, and an idempotency guard.
 6. An allowlisted tool registry that validates inputs and outputs against declared contracts.
+7. An integrated runtime that combines the tool registry, retry policy, structured trace generation, and trace analysis.
 
 These are learning prototypes, not an autonomous LLM agent or production service.
 
@@ -28,7 +29,8 @@ Repository
 │   ├── 03-agent-evaluation/
 │   ├── 04-agent-failure-analysis/
 │   ├── 05-safe-retry-policy/
-│   └── 06-tool-contracts/
+│   ├── 06-tool-contracts/
+│   └── 07-reliable-runtime/
 └── .github/workflows/
     └── tests.yml
 ```
@@ -83,30 +85,46 @@ Each experiment contains its implementation, tests, and a README describing its 
 - Validates the top-level output type.
 - Propagates handler exceptions rather than disguising them as contract violations.
 
+### Experiment 007 — Reliable Runtime
+
+- Invokes tools only through the registered tool registry.
+- Applies the safe retry policy to each invocation.
+- Records each attempt in the Experiment 004 trace format.
+- Omits raw exception messages by default to reduce accidental secret leakage.
+- Analyzes the generated trace and reports recovery metrics.
+
 ## 4. Data flow
 
 ```text
 Tool Name + Arguments
         |
         v
-Allowlisted Tool Lookup
+   Tool Registry
         |
         v
-Input Contract Validation
+  Contract Validation
         |
         v
-Tool Handler Execution
+  Retry Policy Wrapper
         |
         v
-Output Contract Validation
+  Tool Handler Attempt
         |
-        v
-Validated Result
+        +------ attempt event
+        |              |
+        v              v
+ Retry / Stop     Structured Trace
+                         |
+                         v
+                   Failure Analyzer
+                         |
+                         v
+                  Execution Report
 ```
 
 ## 5. Continuous integration
 
-GitHub Actions checks out the repository, sets up Python 3.12, and runs the six experiment test suites independently. It also smoke-tests the sample CLIs for Experiments 004, 005, and 006. A failure in any step fails the workflow.
+GitHub Actions checks out the repository, sets up Python 3.12, and runs the seven experiment test suites independently. It also smoke-tests the sample CLIs for Experiments 004–007. A failure in any step fails the workflow.
 
 The workflow is a regression check for tested deterministic behavior. It is not a security certification or production-readiness assessment.
 
@@ -130,6 +148,8 @@ The current project does not implement LLM reasoning, real API calls, persistent
 
 Failure categories are selected from explicit error identifiers. The safe retry example checks caller-provided idempotency metadata but cannot verify remote server-side enforcement.
 
-The tool registry is an educational allowlist and contract checker. It is not an operating-system sandbox, permission framework, full JSON Schema implementation, or protection against a malicious handler. It validates top-level input and output types only.
+The tool registry is an educational allowlist and contract checker. It is not an operating-system sandbox, permission framework, full JSON Schema implementation, or protection against a malicious handler.
+
+The integrated runtime is synchronous and in-memory. It has no persistent trace exporter, cross-process coordination, durable replay, or production telemetry backend. Raw exception messages are omitted from trace events by default.
 
 Future experiments may investigate tool-selection evaluation, structured telemetry, and carefully scoped LLM integrations. Such capabilities should be added with explicit tests and limitations.
