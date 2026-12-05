@@ -1,0 +1,52 @@
+[
+  {
+    "run_id": "search-001",
+    "tool": "search",
+    "attempt": 1,
+    "status": "failure",
+    "error_type": "TimeoutError",
+    "message": "Search service did not respond before the configured timeout.",
+    "duration_ms": 3000
+  },
+  {
+    "run_id": "search-001",
+    "tool": "search",
+    "attempt": 2,
+    "status": "success",
+    "duration_ms": 420
+  },
+  {
+    "run_id": "database-002",
+    "tool": "customer-database",
+    "attempt": 1,
+    "status": "failure",
+    "error_type": "ValidationError",
+    "message": "The customer identifier was not in the expected format.",
+    "duration_ms": 18
+  },
+  {
+    "run_id": "billing-003",
+    "tool": "billing-api",
+    "attempt": 1,
+    "status": "failure",
+    "error_type": "RateLimitError",
+    "message": "The service returned a rate-limit response.",
+    "duration_ms": 90
+  },
+  {
+    "run_id": "billing-003",
+    "tool": "billing-api",
+    "attempt": 2,
+    "status": "failure",
+    "error_type": "RateLimitError",
+    "message": "The service remained rate limited.",
+    "duration_ms": 95
+  },
+  {
+    "run_id": "billing-003",
+    "tool": "billing-api",
+    "attempt": 3,
+    "status": "success",
+    "duration_ms": 380
+  }
+]

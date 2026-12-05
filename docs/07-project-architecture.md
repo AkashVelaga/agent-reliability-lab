@@ -2,13 +2,14 @@
 
 ## 1. Project scope
 
-Agent Reliability Lab is an educational project exploring reliability engineering concepts through deterministic Python simulations.
+Agent Reliability Lab is an educational project exploring reliability engineering concepts through deterministic Python simulations and analysis of structured trace data.
 
-The repository currently contains three experiments:
+The repository currently contains four experiments:
 
 1. A constrained task router and arithmetic tool.
 2. A simulated unreliable tool with a bounded retry controller.
 3. A scenario evaluator that validates inputs and compares expected outcomes with actual execution results.
+4. A structured trace analyzer that classifies failures and summarizes recovery outcomes.
 
 These are learning prototypes, not an autonomous LLM agent or production service.
 
@@ -22,7 +23,8 @@ Repository
 ├── experiments/
 │   ├── 01-reliable-task-agent/
 │   ├── 02-tool-failure-recovery/
-│   └── 03-agent-evaluation/
+│   ├── 03-agent-evaluation/
+│   └── 04-agent-failure-analysis/
 └── .github/workflows/
     └── tests.yml
 ```
@@ -52,35 +54,40 @@ Each experiment contains its implementation, tests, and a README describing its 
 - Compares actual success with the expected outcome.
 - Reports evaluation pass/failure rates, task success/failure rates, and average attempts.
 
+### Experiment 004 — Agent Failure Analysis
+
+- Validates structured execution events before aggregation.
+- Classifies explicit error-type identifiers using a documented alias map.
+- Provides conservative retry guidance; unknown errors are not automatically retryable.
+- Summarizes recovered runs, runs whose final recorded event is a failure, category counts, and attempt metrics.
+- Does not infer root causes from free-text messages.
+
 ## 4. Data flow
 
 ```text
-Evaluation Scenario
-       |
-       v
-Input Validation
-       |
-       v
-Simulated Tool
-       |
-       v
-Bounded Retry Controller
-       |
-       v
-Actual Outcome
-       |
-       v
-Expected vs Actual Comparison
-       |
-       v
-Evaluation Metrics
+Structured Execution Events
+          |
+          v
+     Trace Validation
+          |
+          v
+   Error-Type Classification
+          |
+          v
+      Run Aggregation
+          |
+          v
+ Recovery and Failure Metrics
+          |
+          v
+      JSON Report
 ```
 
 ## 5. Continuous integration
 
-GitHub Actions checks out the repository, sets up Python 3.12, and runs the three experiment test suites independently. A failure in any suite fails the workflow.
+GitHub Actions checks out the repository, sets up Python 3.12, and runs the four experiment test suites independently. A failure in any suite fails the workflow.
 
-The workflow is a regression check for the tested deterministic behavior. It is not a security certification or production-readiness assessment.
+The workflow is a regression check for tested deterministic behavior. It is not a security certification or production-readiness assessment.
 
 ## 6. Technology
 
@@ -89,6 +96,7 @@ The workflow is a regression check for the tested deterministic behavior. It is 
 | Python | Experiment implementations |
 | Python AST | Restricted arithmetic parsing |
 | unittest | Automated tests |
+| JSON | Structured trace input and analysis output |
 | Git and GitHub | Version control and collaboration |
 | GitHub Actions | Continuous integration |
 | Markdown | Documentation |
@@ -99,4 +107,6 @@ No third-party Python packages are required by the current experiments.
 
 The current project does not implement LLM reasoning, real API calls, persistent memory, distributed execution, tracing infrastructure, latency monitoring, or statistical benchmarking.
 
-Future experiments may investigate structured execution traces, failure classification, idempotency, backoff policies, tool-selection evaluation, and carefully scoped LLM integrations. Such capabilities should be added with explicit tests and limitations.
+Failure categories are selected from explicit error identifiers. A run ending in failure means only that the supplied trace ended with a failure event; it does not prove that an external retry budget was exhausted. Retry recommendations are guidance, not an instruction to repeat side-effecting operations without idempotency protection.
+
+Future experiments may investigate idempotency, backoff policies, tool-selection evaluation, structured telemetry, and carefully scoped LLM integrations. Such capabilities should be added with explicit tests and limitations.

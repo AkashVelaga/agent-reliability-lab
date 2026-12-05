@@ -8,17 +8,18 @@
 
 ## What this project is
 
-Agent Reliability Lab explores reliability concepts through small, deterministic Python experiments and technical notes. The current experiments demonstrate constrained tool execution, bounded retries, and scenario-based evaluation.
+Agent Reliability Lab explores reliability concepts through small, deterministic Python experiments and technical notes. The current experiments demonstrate constrained tool execution, bounded retries, scenario-based evaluation, and structured failure-trace analysis.
 
-**Scope and honesty:** the current implementations are educational simulations. They are not autonomous LLM agents, production infrastructure, or benchmarks of model reasoning. The repository documents those limits rather than implying capabilities it does not have.
+**Scope and honesty:** the current implementations are educational simulations and analysis tools. They are not autonomous LLM agents, production infrastructure, or benchmarks of model reasoning. The repository documents those limits rather than implying capabilities it does not have.
 
 ## Experiments
 
 | Experiment | What it demonstrates | Main topics |
 |---|---|---|
 | [001 — Reliable Task Agent](experiments/01-reliable-task-agent/README.md) | A deterministic task router and restricted arithmetic tool | Input validation, constrained execution, error handling |
-| [002 — Tool Failure Recovery](experiments/02-tool-failure-recovery/README.md) | A simulated unreliable tool and bounded retry controller | Retry budgets, temporary errors, unexpected error propagation |
+| [002 — Tool Failure Recovery](experiments/02-tool-failure-recovery/README.md) | A simulated unreliable tool and bounded retry controller | Retry budgets, transient errors, unexpected error propagation |
 | [003 — Agent Evaluation](experiments/03-agent-evaluation/README.md) | Scenario validation and outcome/metric calculation | Expected vs actual behavior, task success, evaluation pass rate |
+| [004 — Agent Failure Analysis](experiments/04-agent-failure-analysis/README.md) | Classification and aggregation of structured execution traces | Failure categories, conservative retry guidance, recovery outcomes |
 
 ## Quick start
 
@@ -30,6 +31,7 @@ Run an experiment from the repository root:
 python experiments/01-reliable-task-agent/agent.py
 python experiments/02-tool-failure-recovery/recovery_agent.py
 python experiments/03-agent-evaluation/evaluation.py
+python experiments/04-agent-failure-analysis/failure_analyzer.py
 ```
 
 Run the test suites:
@@ -38,9 +40,10 @@ Run the test suites:
 python -m unittest discover -s experiments/01-reliable-task-agent -p "test_*.py" -v
 python -m unittest discover -s experiments/02-tool-failure-recovery -p "test_*.py" -v
 python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
+python -m unittest discover -s experiments/04-agent-failure-analysis -p "test_*.py" -v
 ```
 
-GitHub Actions runs the same three test suites on pushes to `main` and pull requests targeting `main`.
+GitHub Actions runs all four test suites on pushes to `main` and pull requests targeting `main`.
 
 ## Repository layout
 
@@ -55,7 +58,8 @@ agent-reliability-lab/
 ├── experiments/
 │   ├── 01-reliable-task-agent/
 │   ├── 02-tool-failure-recovery/
-│   └── 03-agent-evaluation/
+│   ├── 03-agent-evaluation/
+│   └── 04-agent-failure-analysis/
 ├── .gitignore
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
@@ -71,13 +75,15 @@ agent-reliability-lab/
 - Allow unexpected programming errors to surface rather than silently retrying them.
 - Validate evaluation scenarios before executing them.
 - Separate **evaluation pass rate** (whether behavior matched its expected outcome) from **task success rate** (whether the task actually succeeded).
+- Classify structured failure traces using explicit error identifiers; treat unknown failures conservatively.
 
 ## Current limitations
 
 - Tool failures are simulated; no external services are called.
 - The task agent uses deterministic routing, not an LLM.
 - The evaluation dataset is small and hand-authored.
-- There is no persistence, distributed execution, tracing backend, or production monitoring.
+- Failure-analysis categories are based on an explicit alias map, not inferred root causes.
+- There is no persistence, distributed execution, production tracing backend, or monitoring system.
 - Passing unit tests demonstrates behavior for the tested cases; it does not establish production readiness.
 
 ## Project documentation
