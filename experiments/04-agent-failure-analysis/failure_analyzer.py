@@ -215,12 +215,16 @@ def validate_trace(events):
 
         duration = event.get("duration_ms")
         if duration is not None:
-            if (
-                isinstance(duration, bool)
-                or not isinstance(duration, (int, float))
-                or not math.isfinite(duration)
-                or duration < 0
-            ):
+            try:
+                valid_duration = (
+                    not isinstance(duration, bool)
+                    and isinstance(duration, (int, float))
+                    and math.isfinite(duration)
+                    and duration >= 0
+                )
+            except OverflowError:
+                valid_duration = False
+            if not valid_duration:
                 raise ValueError(
                     f"Event {index}: duration_ms must be a finite "
                     "non-negative number"
