@@ -7,26 +7,26 @@ Simulate temporary tool failures and demonstrate a bounded retry controller. No 
 ## Behavior
 
 - The simulated tool fails a configurable number of times.
-- The retry controller retries only \`TemporaryToolError\`.
-- \`max_retries\` counts retries after the initial attempt.
+- The retry controller retries only `TemporaryToolError`.
+- `max_retries` counts retries after the initial attempt.
 - Unexpected exceptions, such as programming errors, propagate immediately.
 - Invalid retry and failure-count settings are rejected.
 
 ## Run
 
-\`\`\`bash
+```bash
 python experiments/02-tool-failure-recovery/recovery_agent.py
-\`\`\`
+```
 
 ## Test
 
-\`\`\`bash
+```bash
 python -m unittest discover -s experiments/02-tool-failure-recovery -p "test_*.py" -v
-\`\`\`
+```
 
 ## Retry semantics
 
-A \`max_retries\` value of 3 permits one initial execution plus up to three retries, for a maximum of four attempts.
+A `max_retries` value of 3 permits one initial execution plus up to three retries, for a maximum of four attempts.
 
 ## Production considerations
 
