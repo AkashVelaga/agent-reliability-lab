@@ -40,6 +40,9 @@ jobs:
       - name: Test Experiment 006
         run: python -m unittest discover -s experiments/06-tool-contracts -p "test_*.py" -v
 
+      - name: Test Experiment 007
+        run: python -m unittest discover -s experiments/07-reliable-runtime -p "test_*.py" -v
+
       - name: Smoke test failure analyzer CLI
         run: python experiments/04-agent-failure-analysis/failure_analyzer.py
 
@@ -48,3 +51,6 @@ jobs:
 
       - name: Smoke test tool registry CLI
         run: python experiments/06-tool-contracts/tool_registry.py
+
+      - name: Smoke test reliable runtime CLI
+        run: python experiments/07-reliable-runtime/reliable_runtime.py

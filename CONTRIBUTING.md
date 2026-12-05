@@ -32,6 +32,7 @@ python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
 python -m unittest discover -s experiments/04-agent-failure-analysis -p "test_*.py" -v
 python -m unittest discover -s experiments/05-safe-retry-policy -p "test_*.py" -v
 python -m unittest discover -s experiments/06-tool-contracts -p "test_*.py" -v
+python -m unittest discover -s experiments/07-reliable-runtime -p "test_*.py" -v
 ```
 
 All suites should complete successfully before submitting a code change.
