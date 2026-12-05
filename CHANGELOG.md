@@ -5,6 +5,9 @@ Notable project changes are recorded here. Entries describe changes actually inc
 ## Unreleased
 
 ### Added
+- Engineering case study summarizing the seven experiments, design decisions, current limitations, and verified CI evidence.
+
+### Added
 - Experiment 007: integrated registered-tool execution, safe retries, structured traces, and failure analysis.
 - Cross-component tests for recovery, non-retryable failures, idempotency safeguards, and trace metrics.
 - GitHub Actions coverage and a smoke test for the Experiment 007 CLI.
