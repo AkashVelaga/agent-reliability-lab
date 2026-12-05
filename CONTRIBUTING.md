@@ -8,7 +8,7 @@ The project is an educational codebase exploring reliability practices through d
 
 1. Check existing issues and pull requests for related work.
 2. Open an issue first for substantial changes so the proposed scope can be discussed.
-3. Create a focused branch from \`main\`.
+3. Create a focused branch from `main`.
 4. Keep changes small enough to review and explain.
 
 ## Code expectations
@@ -25,11 +25,11 @@ The project is an educational codebase exploring reliability practices through d
 
 Use Python 3.12 or a compatible Python 3 release. From the repository root:
 
-\`\`\`bash
+```bash
 python -m unittest discover -s experiments/01-reliable-task-agent -p "test_*.py" -v
 python -m unittest discover -s experiments/02-tool-failure-recovery -p "test_*.py" -v
 python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
-\`\`\`
+```
 
 All three commands should complete successfully before submitting a code change.
 
