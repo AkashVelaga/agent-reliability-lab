@@ -4,13 +4,14 @@
 
 Agent Reliability Lab is an educational project exploring reliability engineering concepts through deterministic Python simulations and analysis of structured trace data.
 
-The repository currently contains five experiments:
+The repository currently contains six experiments:
 
 1. A constrained task router and arithmetic tool.
 2. A simulated unreliable tool with a bounded retry controller.
 3. A scenario evaluator that validates inputs and compares expected outcomes with actual execution results.
 4. A structured trace analyzer that classifies failures and summarizes recovery outcomes.
 5. A safe retry policy that combines failure classification, attempt limits, backoff, jitter, and an idempotency guard.
+6. An allowlisted tool registry that validates inputs and outputs against declared contracts.
 
 These are learning prototypes, not an autonomous LLM agent or production service.
 
@@ -26,7 +27,8 @@ Repository
 │   ├── 02-tool-failure-recovery/
 │   ├── 03-agent-evaluation/
 │   ├── 04-agent-failure-analysis/
-│   └── 05-safe-retry-policy/
+│   ├── 05-safe-retry-policy/
+│   └── 06-tool-contracts/
 └── .github/workflows/
     └── tests.yml
 ```
@@ -73,33 +75,38 @@ Each experiment contains its implementation, tests, and a README describing its 
 - Requires an idempotency declaration and key before retrying side-effecting operations.
 - Injects sleep and randomness for deterministic unit tests.
 
+### Experiment 006 — Tool Contracts
+
+- Registers tools by explicit name in an allowlist.
+- Validates required arguments, unexpected fields, and basic value types.
+- Rejects invalid inputs before the handler executes.
+- Validates the top-level output type.
+- Propagates handler exceptions rather than disguising them as contract violations.
+
 ## 4. Data flow
 
 ```text
-Operation Failure
-       |
-       v
-Error-Type Classification
-       |
-       v
-Retryability Decision
-       |
-       v
-Attempt Budget Check
-       |
-       v
-Side-Effect / Idempotency Guard
-       |
-       v
-Capped Backoff + Jitter
-       |
-       v
-Next Attempt or Stop
+Tool Name + Arguments
+        |
+        v
+Allowlisted Tool Lookup
+        |
+        v
+Input Contract Validation
+        |
+        v
+Tool Handler Execution
+        |
+        v
+Output Contract Validation
+        |
+        v
+Validated Result
 ```
 
 ## 5. Continuous integration
 
-GitHub Actions checks out the repository, sets up Python 3.12, and runs the five experiment test suites independently. It also smoke-tests the sample CLIs for Experiments 004 and 005. A failure in any step fails the workflow.
+GitHub Actions checks out the repository, sets up Python 3.12, and runs the six experiment test suites independently. It also smoke-tests the sample CLIs for Experiments 004, 005, and 006. A failure in any step fails the workflow.
 
 The workflow is a regression check for tested deterministic behavior. It is not a security certification or production-readiness assessment.
 
@@ -121,8 +128,8 @@ No third-party Python packages are required by the current experiments.
 
 The current project does not implement LLM reasoning, real API calls, persistent memory, distributed execution, persistent idempotency storage, production tracing, latency monitoring, or statistical benchmarking.
 
-Failure categories are selected from explicit error identifiers. A run ending in failure means only that the supplied trace ended with a failure event; it does not prove that an external retry budget was exhausted. Retry recommendations are guidance, not a universal guarantee.
+Failure categories are selected from explicit error identifiers. The safe retry example checks caller-provided idempotency metadata but cannot verify remote server-side enforcement.
 
-The safe retry example checks a caller's idempotency declaration and key string but cannot verify remote server-side enforcement. Production systems need operation-specific semantics, durable idempotency records, deadlines, retry budgets, and observability.
+The tool registry is an educational allowlist and contract checker. It is not an operating-system sandbox, permission framework, full JSON Schema implementation, or protection against a malicious handler. It validates top-level input and output types only.
 
 Future experiments may investigate tool-selection evaluation, structured telemetry, and carefully scoped LLM integrations. Such capabilities should be added with explicit tests and limitations.
