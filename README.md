@@ -106,6 +106,7 @@ agent-reliability-lab/
 
 - [Agent fundamentals](docs/01-agent-fundamentals.md)
 - [Project architecture](docs/07-project-architecture.md)
+- [Engineering case study and CI evidence](docs/08-engineering-case-study.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
