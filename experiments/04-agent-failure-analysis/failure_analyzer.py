@@ -106,31 +106,41 @@ ERROR_TYPE_CATEGORIES = {
     "503": "transient",
     "500": "transient",
     "504": "timeout",
+    "http502": "transient",
+    "http503": "transient",
+    "http500": "transient",
+    "http504": "timeout",
     # Rate limiting
     "ratelimit": "rate_limit",
     "ratelimiterror": "rate_limit",
     "toomanyrequests": "rate_limit",
     "429": "rate_limit",
+    "http429": "rate_limit",
     # Client/input problems
     "validationerror": "validation",
     "valueerror": "validation",
     "invalidargument": "validation",
     "badrequest": "validation",
     "400": "validation",
+    "http400": "validation",
     # Identity and access
     "authenticationerror": "authentication",
     "unauthorized": "authentication",
     "401": "authentication",
+    "http401": "authentication",
     "permissionerror": "permission",
     "forbidden": "permission",
     "403": "permission",
+    "http403": "permission",
     # Resource/state problems
     "notfound": "not_found",
     "notfounderror": "not_found",
     "404": "not_found",
+    "http404": "not_found",
     "conflict": "conflict",
     "conflicterror": "conflict",
     "409": "conflict",
+    "http409": "conflict",
 }
 
 
