@@ -1,59 +1,45 @@
-# Contributing to Agent Reliability Lab
+# Contributing
 
-Thank you for your interest in contributing!
+Thank you for considering a contribution to Agent Reliability Lab.
 
-Agent Reliability Lab is an open-source educational project exploring AI agent architecture, reliability, evaluation, and infrastructure.
+The project is an educational codebase exploring reliability practices through deterministic, reproducible Python experiments. Contributions should improve technical accuracy, testability, clarity, or the usefulness of an experiment.
 
-## Ways to Contribute
+## Before opening a pull request
 
-You can contribute by:
+1. Check existing issues and pull requests for related work.
+2. Open an issue first for substantial changes so the proposed scope can be discussed.
+3. Create a focused branch from \`main\`.
+4. Keep changes small enough to review and explain.
 
-- Improving technical documentation.
-- Correcting factual or technical errors.
-- Adding beginner-friendly explanations.
-- Suggesting practical experiments.
-- Reporting reproducible issues.
-- Improving Python examples and automated tests.
+## Code expectations
 
-## Contribution Process
+- Use the Python standard library unless a dependency is justified.
+- Validate inputs at public function boundaries.
+- Catch only errors the code can handle meaningfully.
+- Do not silently retry programming errors.
+- Keep simulated behavior clearly labelled as simulated.
+- Add or update unit tests for behavior changes.
+- Document assumptions, limitations, and reproducible commands.
 
-1. Read the project README.
-2. Check existing issues before starting new work.
-3. Create an issue describing your proposed change when appropriate.
-4. Fork the repository.
-5. Create a separate branch for your contribution.
-6. Make your changes.
-7. Run relevant tests if code is modified.
-8. Submit a pull request explaining the changes.
+## Run the tests
 
-## Code Contributions
+Use Python 3.12 or a compatible Python 3 release. From the repository root:
 
-For Python experiments:
+\`\`\`bash
+python -m unittest discover -s experiments/01-reliable-task-agent -p "test_*.py" -v
+python -m unittest discover -s experiments/02-tool-failure-recovery -p "test_*.py" -v
+python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
+\`\`\`
 
-- Prefer readable and maintainable code.
-- Validate user inputs.
-- Handle expected errors.
-- Include meaningful automated tests.
-- Document limitations and assumptions.
+All three commands should complete successfully before submitting a code change.
 
-## Documentation Contributions
+## Pull request checklist
 
-Documentation should:
+- [ ] The change has a clear purpose and limited scope.
+- [ ] Tests were added or updated where appropriate.
+- [ ] All three test commands pass, or the PR explains why a suite is not relevant.
+- [ ] Documentation reflects actual behavior.
+- [ ] No credentials, tokens, personal data, or generated cache files are included.
+- [ ] Limitations and non-production status are not overstated.
 
-- Use clear language.
-- Explain technical concepts accurately.
-- Include practical examples where useful.
-- Link to trustworthy references.
-- Distinguish verified facts from assumptions.
-
-## Project Principles
-
-We value:
-
-- Technical accuracy.
-- Transparency.
-- Reproducible experiments.
-- Respectful collaboration.
-- Honest documentation of limitations.
-
-Thank you for helping make AI agent engineering easier to understand!
+Be respectful in reviews and focus feedback on observable code behavior.

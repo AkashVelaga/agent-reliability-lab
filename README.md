@@ -1,149 +1,100 @@
-# Agent Reliability Lab 🧪
+# Agent Reliability Lab
 
-**An open-source learning and experimentation lab for understanding, evaluating, and improving AI agent reliability.**
+**An open-source learning and experimentation project about the engineering practices that make AI agent workflows more reliable.**
 
-[![GitHub stars](https://img.shields.io/github/stars/AkashVelaga/agent-reliability-lab?style=social)](https://github.com/AkashVelaga/agent-reliability-lab)
+[![Python Tests](https://github.com/AkashVelaga/agent-reliability-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/AkashVelaga/agent-reliability-lab/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status: Learning Project](https://img.shields.io/badge/Status-Learning%20Project-orange)]()
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 
-## Overview
+## What this project is
 
-AI agents are becoming increasingly capable, but building an agent that consistently completes tasks correctly remains an important engineering challenge.
+Agent Reliability Lab explores reliability concepts through small, deterministic Python experiments and technical notes. The current experiments demonstrate constrained tool execution, bounded retries, and scenario-based evaluation.
 
-An agent may misunderstand instructions, select the wrong tool, produce incorrect outputs, or fail to recover from errors.
+**Scope and honesty:** the current implementations are educational simulations. They are not autonomous LLM agents, production infrastructure, or benchmarks of model reasoning. The repository documents those limits rather than implying capabilities it does not have.
 
-**Agent Reliability Lab** is an open-source educational project designed to explore these challenges through technical documentation, practical experiments, reproducible examples, and evaluation techniques.
+## Experiments
 
-The goal is to make AI agent reliability easier to understand for students, developers, and AI enthusiasts.
+| Experiment | What it demonstrates | Main topics |
+|---|---|---|
+| [001 — Reliable Task Agent](experiments/01-reliable-task-agent/README.md) | A deterministic task router and restricted arithmetic tool | Input validation, constrained execution, error handling |
+| [002 — Tool Failure Recovery](experiments/02-tool-failure-recovery/README.md) | A simulated unreliable tool and bounded retry controller | Retry budgets, temporary errors, unexpected error propagation |
+| [003 — Agent Evaluation](experiments/03-agent-evaluation/README.md) | Scenario validation and outcome/metric calculation | Expected vs actual behavior, task success, evaluation pass rate |
 
-## The Problem
+## Quick start
 
-Many introductory AI agent tutorials focus on making agents work.
+Requirements: Python 3.12 or a compatible Python 3 release. The experiments use only the Python standard library.
 
-However, important engineering questions often receive less attention:
+Run an experiment from the repository root:
 
-- How do we know an agent actually completed its task?
-- How should tool-calling failures be handled?
-- How can we identify hallucinations and incorrect decisions?
-- How do we evaluate agent performance consistently?
-- How can we make agent workflows more predictable?
+\`\`\`bash
+python experiments/01-reliable-task-agent/agent.py
+python experiments/02-tool-failure-recovery/recovery_agent.py
+python experiments/03-agent-evaluation/evaluation.py
+\`\`\`
 
-This project explores these questions.
+Run the test suites:
 
-## Project Objectives
+\`\`\`bash
+python -m unittest discover -s experiments/01-reliable-task-agent -p "test_*.py" -v
+python -m unittest discover -s experiments/02-tool-failure-recovery -p "test_*.py" -v
+python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
+\`\`\`
 
-1. Explain fundamental AI agent concepts.
-2. Explore agent architectures and execution workflows.
-3. Understand tool calling, memory, and state management.
-4. Document common agent failure patterns.
-5. Explore practical evaluation methodologies.
-6. Develop reproducible experiments and examples.
-7. Encourage beginner-friendly open-source collaboration.
+GitHub Actions runs the same three test suites on pushes to \`main\` and pull requests targeting \`main\`.
 
-## Planned Learning Modules
+## Repository layout
 
-| Module | Description |
-|---|---|
-| Agent Fundamentals | Understand AI agents and their components |
-| Agent Architecture | Explore reasoning and execution workflows |
-| Tool Calling | Study external tools and function execution |
-| Memory & State | Understand context and state management |
-| Failure Analysis | Identify common agent failure patterns |
-| Evaluation | Explore metrics and evaluation methods |
-| Experiments | Build reproducible Python examples |
-
-## Repository Structure
-
-```text
+\`\`\`text
 agent-reliability-lab/
-│
-├── README.md
-├── LICENSE
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── docs/
 │   ├── 01-agent-fundamentals.md
-│   ├── 02-agent-architecture.md
-│   ├── 03-tool-calling.md
-│   ├── 04-memory-and-state.md
-│   ├── 05-agent-failures.md
-│   └── 06-agent-evaluation.md
-│
+│   └── 07-project-architecture.md
 ├── experiments/
-│   └── README.md
-│
-├── examples/
-│   └── README.md
-│
+│   ├── 01-reliable-task-agent/
+│   ├── 02-tool-failure-recovery/
+│   └── 03-agent-evaluation/
+├── .gitignore
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
-└── CHANGELOG.md
-```
+├── LICENSE
+└── README.md
+\`\`\`
 
-*The structure above represents the planned organization. Individual modules and experiments will be added as they are developed.*
+## Reliability concepts explored
 
-## Who Is This For?
+- Validate inputs before running work.
+- Restrict tools to explicitly supported operations.
+- Retry only known transient failures, with a finite retry budget.
+- Allow unexpected programming errors to surface rather than silently retrying them.
+- Validate evaluation scenarios before executing them.
+- Separate **evaluation pass rate** (whether behavior matched its expected outcome) from **task success rate** (whether the task actually succeeded).
 
-- Students learning about AI agents.
-- Beginners exploring LLM application development.
-- Developers experimenting with agent frameworks.
-- Engineers interested in AI reliability and evaluation.
-- Open-source contributors interested in AI infrastructure.
+## Current limitations
 
-## Technology Stack
+- Tool failures are simulated; no external services are called.
+- The task agent uses deterministic routing, not an LLM.
+- The evaluation dataset is small and hand-authored.
+- There is no persistence, distributed execution, tracing backend, or production monitoring.
+- Passing unit tests demonstrates behavior for the tested cases; it does not establish production readiness.
 
-Planned technologies include:
+## Project documentation
 
-- Python
-- Large Language Models (LLMs)
-- Agent frameworks and tool-calling interfaces
-- Git and GitHub
-- Evaluation and testing methodologies
-
-Technology choices will be documented as implementation progresses.
-
-## Current Project Status
-
-**Stage: Initial documentation and project setup**
-
-- [x] Public GitHub repository created.
-- [x] Project purpose defined.
-- [ ] Core educational documentation.
-- [ ] First reproducible agent experiment.
-- [ ] Agent failure analysis examples.
-- [ ] Evaluation methodology.
-- [ ] Community contributions.
-
-Progress will be tracked transparently.
+- [Agent fundamentals](docs/01-agent-fundamentals.md)
+- [Project architecture](docs/07-project-architecture.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
 
 ## Contributing
 
-Contributions are welcome!
-
-You can contribute by:
-
-- Improving technical explanations.
-- Reporting documentation errors.
-- Suggesting experiments.
-- Adding reproducible examples.
-- Sharing useful resources.
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a contribution.
-
-## Project Philosophy
-
-This project follows three principles:
-
-1. **Learn by building:** Prefer practical experiments over theory alone.
-2. **Measure, don't assume:** Evaluate agent behavior using observable evidence.
-3. **Build in public:** Document progress, limitations, failures, and improvements honestly.
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), explain the problem a change addresses, and include tests for behavior changes.
 
 ## Maintainer
 
-**Akash Velaga**
-
-Computer Science graduate interested in AI agents, LLM infrastructure, software quality engineering, and open-source development.
-
-GitHub: [@AkashVelaga](https://github.com/AkashVelaga)
+**Akash Velaga** · [@AkashVelaga](https://github.com/AkashVelaga)
 
 ---
 
-*An evolving open-source project exploring the engineering behind reliable AI agents.*
-
+This project is maintained as a public learning record. Features, results, and limitations are documented as implemented.

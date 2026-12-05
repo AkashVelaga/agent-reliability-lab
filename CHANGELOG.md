@@ -1,32 +1,27 @@
 # Changelog
 
-All notable changes to Agent Reliability Lab will be documented here.
+Notable project changes are recorded here. Entries describe changes actually included in the repository.
 
-This project follows a simple chronological changelog format.
+## Unreleased
 
-## [Unreleased]
-
-### Planned
-- Add AI agent tool failure and recovery experiments.
-- Expand agent evaluation documentation.
-- Introduce additional reproducible examples.
-
-## [0.1.0] - 2026-12-04
+### Fixed
+- Consolidate the three experiments under a consistent \`experiments/\` directory.
+- Correct Experiment 003's import path to the Experiment 002 implementation.
+- Restore real unittest coverage for Experiment 003 instead of duplicating its implementation in the test file.
+- Correct architecture and run instructions to match the repository.
 
 ### Added
-- Initial project README and objectives.
-- AI agent fundamentals documentation.
-- First deterministic task-agent experiment.
-- Calculator tool with input validation.
-- Automated unit tests for the initial experiment.
-- Experiment documentation.
-- Open-source contribution guidelines.
+- GitHub Actions workflow for the three Python unittest suites.
+- Python cache and environment exclusions in \`.gitignore\`.
 
-### Notes
-- Initial educational prototype.
-- No LLM-powered agent implementation yet.
-- No external contributors or usage claims are made.
+## 0.1.0 — 2026-12-04
 
----
+### Added
+- Initial project documentation and objectives.
+- Deterministic task execution example.
+- Simulated tool failure and bounded retry example.
+- Initial agent evaluation implementation and scenario-validation work.
+- MIT license and contribution guidelines.
 
-Maintained by [Akash Velaga](https://github.com/AkashVelaga).
+### Scope
+- Educational deterministic prototypes; no LLM-powered agent or production service is implemented.
