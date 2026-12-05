@@ -34,5 +34,11 @@ jobs:
       - name: Test Experiment 004
         run: python -m unittest discover -s experiments/04-agent-failure-analysis -p "test_*.py" -v
 
-      - name: Smoke test sample trace CLI
+      - name: Test Experiment 005
+        run: python -m unittest discover -s experiments/05-safe-retry-policy -p "test_*.py" -v
+
+      - name: Smoke test failure analyzer CLI
         run: python experiments/04-agent-failure-analysis/failure_analyzer.py
+
+      - name: Smoke test safe retry policy CLI
+        run: python experiments/05-safe-retry-policy/retry_policy.py
