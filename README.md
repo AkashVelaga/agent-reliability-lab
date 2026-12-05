@@ -8,7 +8,7 @@
 
 ## What this project is
 
-Agent Reliability Lab explores reliability concepts through small, deterministic Python experiments and technical notes. The current experiments demonstrate constrained tool execution, bounded retries, scenario-based evaluation, structured failure-trace analysis, and safe retry policy decisions.
+Agent Reliability Lab explores reliability concepts through small, deterministic Python experiments and technical notes. The current experiments demonstrate constrained tool execution, bounded retries, scenario-based evaluation, structured failure-trace analysis, safe retry policy decisions, and tool contract validation.
 
 **Scope and honesty:** the current implementations are educational simulations and analysis utilities. They are not autonomous LLM agents, production infrastructure, or benchmarks of model reasoning. The repository documents those limits rather than implying capabilities it does not have.
 
@@ -21,6 +21,7 @@ Agent Reliability Lab explores reliability concepts through small, deterministic
 | [003 — Agent Evaluation](experiments/03-agent-evaluation/README.md) | Scenario validation and outcome/metric calculation | Expected vs actual behavior, task success, evaluation pass rate |
 | [004 — Agent Failure Analysis](experiments/04-agent-failure-analysis/README.md) | Classification and aggregation of structured execution traces | Failure categories, conservative retry guidance, recovery outcomes |
 | [005 — Safe Retry Policy](experiments/05-safe-retry-policy/README.md) | A testable retry policy with backoff and idempotency safeguards | Attempt budgets, jitter, side-effect safety |
+| [006 — Tool Contracts](experiments/06-tool-contracts/README.md) | An allowlisted registry with input and output contract validation | Tool registration, argument validation, output validation |
 
 ## Quick start
 
@@ -34,6 +35,7 @@ python experiments/02-tool-failure-recovery/recovery_agent.py
 python experiments/03-agent-evaluation/evaluation.py
 python experiments/04-agent-failure-analysis/failure_analyzer.py
 python experiments/05-safe-retry-policy/retry_policy.py
+python experiments/06-tool-contracts/tool_registry.py
 ```
 
 Run the test suites:
@@ -44,9 +46,10 @@ python -m unittest discover -s experiments/02-tool-failure-recovery -p "test_*.p
 python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
 python -m unittest discover -s experiments/04-agent-failure-analysis -p "test_*.py" -v
 python -m unittest discover -s experiments/05-safe-retry-policy -p "test_*.py" -v
+python -m unittest discover -s experiments/06-tool-contracts -p "test_*.py" -v
 ```
 
-GitHub Actions runs all five test suites and smoke-tests the two CLI demonstrations on pushes to `main` and pull requests targeting `main`.
+GitHub Actions runs all six test suites and smoke-tests the three CLI demonstrations on pushes to `main` and pull requests targeting `main`.
 
 ## Repository layout
 
@@ -63,7 +66,8 @@ agent-reliability-lab/
 │   ├── 02-tool-failure-recovery/
 │   ├── 03-agent-evaluation/
 │   ├── 04-agent-failure-analysis/
-│   └── 05-safe-retry-policy/
+│   ├── 05-safe-retry-policy/
+│   └── 06-tool-contracts/
 ├── .gitignore
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
@@ -76,11 +80,10 @@ agent-reliability-lab/
 - Validate inputs before running work.
 - Restrict tools to explicitly supported operations.
 - Retry only known transient failures, with a finite retry budget.
-- Allow unexpected programming errors to surface in the retry-recovery experiment.
-- Validate evaluation scenarios before executing them.
 - Separate **evaluation pass rate** from **task success rate**.
 - Classify structured failure traces using explicit error identifiers; treat unknown failures conservatively.
 - Apply backoff and attempt limits, and guard retries of side-effecting calls with idempotency requirements.
+- Register tools through an explicit allowlist and validate inputs and outputs against declared top-level contracts.
 
 ## Current limitations
 
@@ -88,7 +91,8 @@ agent-reliability-lab/
 - The task agent uses deterministic routing, not an LLM.
 - The evaluation dataset is small and hand-authored.
 - Failure-analysis categories are based on explicit alias mappings, not inferred root causes.
-- The safe retry example checks caller-provided idempotency metadata but cannot verify that a remote server persists or enforces an idempotency key.
+- The safe retry example cannot verify remote server-side idempotency-key enforcement.
+- The tool registry is not a sandbox, permission system, full JSON Schema implementation, or LLM tool-calling runtime.
 - There is no distributed retry coordination, persistent memory, production tracing backend, or monitoring system.
 - Passing unit tests demonstrates behavior for the tested cases; it does not establish production readiness.
 

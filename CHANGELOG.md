@@ -5,19 +5,19 @@ Notable project changes are recorded here. Entries describe changes actually inc
 ## Unreleased
 
 ### Added
-- Experiment 005: safe retry policy with capped exponential backoff, proportional jitter, and idempotency safeguards.
-- Tests for retry-policy validation, retry decisions, attempt budgets, deterministic backoff, and execution behavior.
-- GitHub Actions coverage and a smoke test for the Experiment 005 CLI.
+- Experiment 006: explicit tool registry with input and output contract validation.
+- Tests for registration rules, unknown tools, input validation, output validation, and handler error propagation.
+- GitHub Actions coverage and a smoke test for the Experiment 006 CLI.
 
 ### Previous additions
-- Experiment 004: deterministic structured execution-trace failure analysis.
+- Experiment 005: safe retry policy with capped exponential backoff, proportional jitter, and idempotency safeguards.
+- Experiment 004: structured execution-trace failure analysis.
 - Explicit error-type classification and conservative retry guidance.
 - Per-run recovery summaries and failure-category metrics.
 - Sample JSON trace and automated validation/classification tests.
-- GitHub Actions smoke test for the failure analyzer CLI.
 
 ### Fixed
-- Consolidate the original experiments under a consistent `experiments/` directory.
+- Consolidate all experiments under a consistent `experiments/` directory.
 - Correct Experiment 003's import path to the Experiment 002 implementation.
 - Restore real unittest coverage for Experiment 003.
 - Correct architecture and run instructions to match the repository.

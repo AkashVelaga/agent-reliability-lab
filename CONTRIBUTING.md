@@ -29,15 +29,18 @@ Use Python 3.12 or a compatible Python 3 release. From the repository root:
 python -m unittest discover -s experiments/01-reliable-task-agent -p "test_*.py" -v
 python -m unittest discover -s experiments/02-tool-failure-recovery -p "test_*.py" -v
 python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
+python -m unittest discover -s experiments/04-agent-failure-analysis -p "test_*.py" -v
+python -m unittest discover -s experiments/05-safe-retry-policy -p "test_*.py" -v
+python -m unittest discover -s experiments/06-tool-contracts -p "test_*.py" -v
 ```
 
-All three commands should complete successfully before submitting a code change.
+All suites should complete successfully before submitting a code change.
 
 ## Pull request checklist
 
 - [ ] The change has a clear purpose and limited scope.
 - [ ] Tests were added or updated where appropriate.
-- [ ] All three test commands pass, or the PR explains why a suite is not relevant.
+- [ ] All experiment test commands pass.
 - [ ] Documentation reflects actual behavior.
 - [ ] No credentials, tokens, personal data, or generated cache files are included.
 - [ ] Limitations and non-production status are not overstated.
