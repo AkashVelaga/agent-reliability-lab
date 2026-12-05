@@ -8,7 +8,7 @@ This is not an LLM-powered or autonomous agent. The task router uses a fixed str
 
 ## Behavior
 
-- Accepts tasks beginning with \`calculate:\`.
+- Accepts tasks beginning with `calculate:`.
 - Parses arithmetic using Python's AST.
 - Supports addition, subtraction, multiplication, division, and unary plus/minus.
 - Rejects unsupported syntax and division by zero.
@@ -18,21 +18,21 @@ This is not an LLM-powered or autonomous agent. The task router uses a fixed str
 
 From the repository root:
 
-\`\`\`bash
+```bash
 python experiments/01-reliable-task-agent/agent.py
-\`\`\`
+```
 
 Example input:
 
-\`\`\`text
+```text
 calculate: 25 * 4
-\`\`\`
+```
 
 ## Test
 
-\`\`\`bash
+```bash
 python -m unittest discover -s experiments/01-reliable-task-agent -p "test_*.py" -v
-\`\`\`
+```
 
 ## Limitations
 
