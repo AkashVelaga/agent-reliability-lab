@@ -26,25 +26,25 @@ Requirements: Python 3.12 or a compatible Python 3 release. The experiments use 
 
 Run an experiment from the repository root:
 
-\`\`\`bash
+```bash
 python experiments/01-reliable-task-agent/agent.py
 python experiments/02-tool-failure-recovery/recovery_agent.py
 python experiments/03-agent-evaluation/evaluation.py
-\`\`\`
+```
 
 Run the test suites:
 
-\`\`\`bash
+```bash
 python -m unittest discover -s experiments/01-reliable-task-agent -p "test_*.py" -v
 python -m unittest discover -s experiments/02-tool-failure-recovery -p "test_*.py" -v
 python -m unittest discover -s experiments/03-agent-evaluation -p "test_*.py" -v
-\`\`\`
+```
 
-GitHub Actions runs the same three test suites on pushes to \`main\` and pull requests targeting \`main\`.
+GitHub Actions runs the same three test suites on pushes to `main` and pull requests targeting `main`.
 
 ## Repository layout
 
-\`\`\`text
+```text
 agent-reliability-lab/
 ├── .github/
 │   └── workflows/
@@ -61,7 +61,7 @@ agent-reliability-lab/
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
-\`\`\`
+```
 
 ## Reliability concepts explored
 
